@@ -1,0 +1,35 @@
+# Stage 2: GRPO post-training on VOC
+algo: grpo
+voc_roots:
+  - ./data/VOCdevkit/VOC2007
+  - ./data/VOCdevkit/VOC2012
+checkpoint: ./sft_long/sft_final.pt
+group_size: 8
+max_steps: 500
+learning_rate: 0.000001
+temperature: 1.0
+top_p: 0.4
+kl_beta: 0.04
+clip_eps: 0.2
+batch_size: 4
+output_dir: ./rl_outputs/grpo
+
+# must match SFT model architecture
+sft:
+  num_classes: 20
+  quantization_bins: 200
+  max_instances: 50
+  image_size: 512
+  patch_size: 16
+  d_model: 256
+  nhead: 8
+  num_encoder_layers: 6
+  num_decoder_layers: 6
+  dim_feedforward: 1024
+
+reward:
+  iou_weight: 1.0
+  cls_weight: 0.5
+  count_weight: 0.2
+  format_weight: 0.2
+  iou_threshold: 0.5

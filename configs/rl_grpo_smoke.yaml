@@ -1,0 +1,30 @@
+algo: grpo
+batch_size: 2
+checkpoint: ./sft_outputs/sft_final.pt
+clip_eps: 0.2
+group_size: 4
+kl_beta: 0.04
+learning_rate: 1.0e-06
+max_steps: 20
+output_dir: ./rl_outputs/grpo_smoke
+reward:
+  cls_weight: 0.5
+  count_weight: 0.2
+  format_weight: 0.2
+  iou_threshold: 0.5
+  iou_weight: 1.0
+sft:
+  d_model: 256
+  dim_feedforward: 1024
+  image_size: 512
+  max_instances: 50
+  nhead: 8
+  num_classes: 20
+  num_decoder_layers: 6
+  num_encoder_layers: 6
+  patch_size: 16
+  quantization_bins: 1000
+temperature: 1.0
+top_p: 0.4
+voc_roots:
+- ./data/VOCdevkit/VOC2007

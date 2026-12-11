@@ -1,0 +1,26 @@
+batch_size: 8
+d_model: 256
+dim_feedforward: 1024
+eos_token_weight: 1.0
+epochs: 20
+eval_every: 1
+grad_clip: 1.0
+image_size: 512
+lr: 0.0003
+max_instances: 50
+nhead: 8
+noise_bbox_budget: 3
+num_classes: 20
+num_decoder_layers: 6
+num_encoder_layers: 6
+output_dir: ./sft_outputs
+patch_size: 16
+pretrained_backbone: true
+pretrained_path: null
+quantization_bins: 1000
+save_every: 5
+seed: 42
+voc_roots:
+- ./data/VOCdevkit/VOC2007
+warmup_steps: 100
+weight_decay: 0.05

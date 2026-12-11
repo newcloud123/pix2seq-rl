@@ -1,0 +1,16 @@
+tests/__pycache__/
+__pycache__/
+*.pyc
+data/
+sft_outputs/
+rl_outputs/
+_refs/
+outputs/
+.pytest_cache/
+logs/
+*.pt
+*.pth
+results/*_preds.json
+.DS_Store
+
+._*

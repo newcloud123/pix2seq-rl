@@ -1,0 +1,31 @@
+# Stage 1 (v3): VOC2007+VOC2012, clean targets, mild augmentation.
+# Run on one 5090; ~6 min/epoch at 512px / batch 8.
+batch_size: 8
+crop_scale: [0.9, 1.0]
+d_model: 256
+dim_feedforward: 1024
+eos_token_weight: 1.0
+epochs: 20
+eval_every: 1
+grad_clip: 1.0
+image_size: 512
+jitter_scale: [0.9, 1.1]
+lr: 0.0003
+max_instances: 50
+nhead: 8
+noise_bbox_budget: 0
+num_classes: 20
+num_decoder_layers: 6
+num_encoder_layers: 6
+output_dir: ./sft_full
+patch_size: 16
+pretrained_backbone: true
+pretrained_path: null
+quantization_bins: 200
+save_every: 5
+seed: 42
+voc_roots:
+- ./data/VOCdevkit/VOC2007
+- ./data/VOCdevkit/VOC2012
+warmup_steps: 100
+weight_decay: 0.05
